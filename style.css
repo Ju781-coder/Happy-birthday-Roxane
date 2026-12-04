@@ -1,0 +1,457 @@
+
+/* ==================================
+   1. RÉGLAGES GÉNÉRAUX
+================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: #050d1b;
+    color: white;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+/* Lumière décorative derrière le contenu */
+
+.background-glow {
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #087ca7;
+    opacity: 0.16;
+    filter: blur(120px);
+    border-radius: 50%;
+    z-index: -1;
+}
+
+
+/* ==================================
+   2. STRUCTURE PRINCIPALE
+================================== */
+
+main {
+    width: 100%;
+    min-height: 100vh;
+    padding: 35px 15px 100px;
+}
+
+.scene {
+    display: none;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    animation: sceneAppear 0.8s ease;
+}
+
+.scene.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+
+@keyframes sceneAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==================================
+   3. TITRES
+================================== */
+
+header {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+h1 {
+    color: #35d9ff;
+    font-size: clamp(25px, 5vw, 38px);
+    text-shadow: 0 0 18px #087ca7;
+    letter-spacing: 2px;
+}
+
+h2 {
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+.subtitle {
+    color: #b9d9e8;
+    margin-top: 12px;
+}
+
+
+/* ==================================
+   4. CARTES DE L'ACCUEIL
+================================== */
+
+.card {
+    width: 90%;
+    max-width: 750px;
+    padding: 30px 25px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #102b49, #07527b);
+    box-shadow: 0 0 25px rgba(0, 180, 255, 0.18);
+    margin-bottom: 5px;
+}
+
+.card p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #e4f5ff;
+}
+
+.invitation-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+
+
+/* ==================================
+   5. BOUTON PORTAIL
+================================== */
+
+.portal-button {
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    border: 2px solid #35d9ff;
+    background: #35d9ff;
+    color: #06223a;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+
+    box-shadow:
+        0 0 15px #35d9ff,
+        0 0 35px #087ca7,
+        0 0 65px rgba(53, 217, 255, 0.5);
+
+    animation: portalPulse 2s infinite;
+    transition: transform 0.3s ease;
+}
+
+.portal-button:hover {
+    transform: scale(1.1);
+}
+
+@keyframes portalPulse {
+    0%, 100% {
+        box-shadow:
+            0 0 15px #35d9ff,
+            0 0 35px #087ca7;
+    }
+
+    50% {
+        box-shadow:
+            0 0 25px #35d9ff,
+            0 0 60px #087ca7,
+            0 0 90px #35d9ff;
+    }
+}
+
+
+/* ==================================
+   6. SCÈNE DU CADEAU
+================================== */
+
+.gift-container {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: stretch;
+}
+
+
+/* La lettre */
+
+.letter-card {
+    padding: 30px;
+    border: 1px solid rgba(53, 217, 255, 0.5);
+    border-radius: 18px;
+    background: linear-gradient(145deg, #102b49, #0b1c31);
+
+    box-shadow: 0 0 25px rgba(53, 217, 255, 0.12);
+
+    text-align: left;
+    line-height: 1.8;
+
+    animation: letterAppear 1s ease;
+}
+
+.small-label {
+    display: inline-block;
+    color: #35d9ff;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.letter-card h2 {
+    color: #ffffff;
+}
+
+.letter-card p {
+    color: #d8eaf5;
+    margin-bottom: 15px;
+    font-size: 15px;
+}
+
+.letter-greeting {
+    color: #35d9ff !important;
+    font-weight: bold;
+}
+
+.letter-ending {
+    color: #35d9ff !important;
+    font-style: italic;
+    margin-top: 25px;
+}
+
+
+/* La photo */
+
+.photo-card {
+    padding: 20px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #102b49, #0b1c31);
+    border: 1px solid rgba(53, 217, 255, 0.5);
+    box-shadow: 0 0 25px rgba(53, 217, 255, 0.12);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    animation: photoAppear 1.2s ease;
+}
+
+.photo-frame {
+    width: 100%;
+    max-width: 340px;
+    padding: 8px;
+    border: 2px solid #35d9ff;
+    border-radius: 15px;
+
+    box-shadow:
+        0 0 15px #35d9ff,
+        0 0 35px rgba(53, 217, 255, 0.4);
+}
+
+.photo-frame img {
+    display: block;
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    border-radius: 9px;
+}
+
+.photo-card figcaption {
+    color: #b9eaff;
+    margin-top: 18px;
+    font-style: italic;
+}
+
+
+/* ==================================
+   7. BOUTONS CLASSIQUES
+================================== */
+
+.action-button {
+    padding: 15px 25px;
+    border: 1px solid #35d9ff;
+    border-radius: 30px;
+
+    background: #087ca7;
+    color: white;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.action-button:hover {
+    background: #35d9ff;
+    color: #06172b;
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px #35d9ff;
+}
+
+
+/* ==================================
+   8. SCÈNE FINALE
+================================== */
+
+.final-card {
+    width: 90%;
+    max-width: 700px;
+    padding: 50px 25px;
+    border-radius: 20px;
+
+    background: linear-gradient(145deg, #102b49, #07527b);
+    box-shadow: 0 0 35px rgba(53, 217, 255, 0.25);
+}
+
+.final-card h1 {
+    margin: 20px 0;
+}
+
+.final-card p {
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.star {
+    color: #ffd66b;
+    font-size: 55px;
+    text-shadow: 0 0 25px #ffd66b;
+    animation: starGlow 2s infinite alternate;
+}
+
+.final-signature {
+    color: #35d9ff;
+    font-style: italic;
+}
+
+
+/* ==================================
+   9. ANIMATIONS
+================================== */
+
+@keyframes letterAppear {
+    from {
+        opacity: 0;
+        transform: translateX(-35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes photoAppear {
+    from {
+        opacity: 0;
+        transform: translateX(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes starGlow {
+    from {
+        transform: scale(1);
+        text-shadow: 0 0 10px #ffd66b;
+    }
+
+    to {
+        transform: scale(1.15);
+        text-shadow: 0 0 30px #ffd66b;
+    }
+}
+
+
+/* ==================================
+   10. CONFETTIS
+================================== */
+
+.confetti {
+    position: fixed;
+    top: -15px;
+    width: 9px;
+    height: 13px;
+    pointer-events: none;
+    z-index: 10;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+
+/* ==================================
+   11. BOUTON MUSIQUE
+================================== */
+
+.music-button {
+    position: fixed;
+    right: 15px;
+    bottom: 15px;
+    z-index: 20;
+
+    padding: 12px 16px;
+    border-radius: 25px;
+    border: 1px solid #35d9ff;
+
+    background: #102b49;
+    color: white;
+    cursor: pointer;
+}
+
+.music-button:hover {
+    background: #087ca7;
+}
+
+
+/* ==================================
+   12. ADAPTATION AUX TÉLÉPHONES
+================================== */
+
+@media (max-width: 700px) {
+
+    main {
+        padding-top: 25px;
+    }
+
+    .gift-container {
+        grid-template-columns: 1fr;
+    }
+
+    .letter-card {
+        padding: 23px;
+    }
+
+    .photo-frame img {
+        height: 350px;
+    }
+
+    .card {
+        padding: 25px 18px;
+    }
+
+    .music-button {
+        font-size: 12px;
+    }
+}

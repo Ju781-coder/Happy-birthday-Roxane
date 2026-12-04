@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Birthday Experience</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Décor lumineux en arrière-plan -->
+    <div class="background-glow"></div>
+
+    <main>
+
+        <!-- SCÈNE 1 : ACCUEIL -->
+        <section id="accueil" class="scene active">
+
+            <header>
+                <h1>HAPPY BIRTHDAY !</h1>
+            </header>
+
+            <div class="card welcome-card">
+                <h2>Un cadeau spécial pour toi</h2>
+
+                <p>
+                    Un petit message pour toi.
+                    Je n'ai rien à t'offrir, mais tu peux prendre ça
+                    comme un cadeau. Je l'ai préparé spécialement pour toi.
+                    J'espère qu'il te fera plaisir.
+                </p>
+            </div>
+
+            <div class="card invitation-card">
+                <p>
+                    Tu veux connaître la suite ?
+                    Clique sur le bouton ci-dessous pour découvrir ta surprise.
+                </p>
+
+                <button id="surpriseBtn" class="portal-button" type="button">
+                    Surprise
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- SCÈNE 2 : LA LETTRE ET LA PHOTO -->
+        <section id="cadeau" class="scene">
+
+            <header>
+                <h1>UNE SURPRISE POUR TOI ROXANE ADANDONON</h1>
+                <p class="subtitle">Un petit cadeau préparé avec attention</p>
+            </header>
+
+            <div class="gift-container">
+
+                <!-- LA LETTRE -->
+                <article class="letter-card">
+
+                    <span class="small-label">UN MESSAGE SPÉCIAL</span>
+
+                    <h2>Une lettre pour toi</h2>
+
+                    <p class="letter-greeting">
+                        Coucou !
+                    </p>
+
+                    <p>
+                        Aujourd'hui  09 Décembre 2026 est un jour particulier.
+                        Je voulais profiter de cette occasion pour
+                        te laisser quelques mots.
+                    </p>
+
+                    <p>
+                        Je te souhaite beaucoup de bonheur,
+                        de réussite, de belles surprises et de
+                        merveilleux moments.
+                    </p>
+
+                    <p>
+                        Que cette nouvelle année de ta vie
+                        t'apporte de nombreuses raisons de sourire.
+                        Continue de croire en tes rêves et de
+                        profiter de chaque instant par la grâce de Dieu tu vas reussir
+                        et si dans ta vie je t'ai offensé si c'est aller te faire 
+                        mal my gee je tiens à m'excuser que cette année soit une année 
+                        de joie,succès,et que tous tes rêves se réalisent.
+                        Merci!
+                    </p>
+
+                    <p class="letter-ending">
+                        Avec toute mon affection et avec tout l'amour que j'ai mis dedans j'espère ça va te plaire
+                    </p>
+
+                </article>
+
+
+                <!-- LA PHOTO -->
+                <figure class="photo-card">
+
+                    <div class="photo-frame">
+                        <img
+                            src="Photo  souvenir.jpg"
+                            alt="Photo souvenir"
+                        >
+                    </div>
+
+                    <figcaption>
+                        Un souvenir à garder
+                    </figcaption>
+
+                </figure>
+
+            </div>
+
+            <button id="finalBtn" class="action-button" type="button">
+                Découvrir le dernier message
+            </button>
+
+        </section>
+
+
+        <!-- SCÈNE 3 : MESSAGE FINAL -->
+        <section id="fin" class="scene">
+
+            <div class="final-card">
+
+                <div class="star">✦</div>
+
+                <h1>JOYEUX ANNIVERSAIRE 
+                    Roxane!</h1>
+
+                <p>
+                    Que cette journée soit remplie de joie,
+                    de bonheur et de beaux souvenirs.
+                </p>
+
+                <p class="final-signature">
+                    Profite pleinement de ta journée my gee!
+                </p>
+
+                <button id="replayBtn" class="action-button" type="button">
+                    Revoir le début
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- BOUTON MUSIQUE -->
+    <button id="musicBtn" class="music-button" type="button">
+        ♫ Activer la musique
+    </button>
+
+    <!-- MUSIQUE FACULTATIVE -->
+    <audio id="birthdayMusic" controls loop>
+    <source src="music.mp3" type="audio/mpeg">
+    Ton navigateur ne peut pas lire ce fichier audio.
+</audio>
+
+
+    <!-- CONFETTIS -->
+    <div id="confetti-container"></div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
